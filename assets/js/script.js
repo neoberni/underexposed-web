@@ -31,13 +31,23 @@ function rand(a, b, c = 0) {
 }
 
 function getDocumentHeight() {
-  return Math.max(
+  // Mesurem l'altura del document amb el canvas temporalment "buit" en alçada,
+  // per evitar que el propi canvas (que s'estableix amb aquesta mateixa mesura)
+  // s'infli a si mateix i faci créixer la pàgina indefinidament a PC.
+  const prevHeight = canvas.style.height;
+  canvas.style.height = "0px";
+
+  const height = Math.max(
     document.body.scrollHeight,
     document.body.offsetHeight,
     document.documentElement.scrollHeight,
     document.documentElement.offsetHeight,
     document.documentElement.clientHeight
   );
+
+  canvas.style.height = prevHeight;
+
+  return height;
 }
 
 function getDocumentWidth() {
