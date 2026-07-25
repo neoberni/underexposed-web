@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+
 :root {
   --bg: #050505;
   --text: #f3eee6;
@@ -45,9 +47,9 @@
 
   --about-band-top: calc(var(--header-height) + 8rem);
   --about-band-height: clamp(7rem, 16vw, 17rem);
-  --about-photo-width: clamp(7rem, 14vw, 15rem);
-  --about-title-shift: -14px;
-  --about-copy-shift: -12px;
+  --about-photo-width: clamp(16rem, 28vw, 30rem);
+  --about-title-shift: 0px;
+  --about-copy-shift: 0px;
 
   --work-step-offset: clamp(1.08rem, 1.4vw, 1.6rem);
   --work-gap-from-about: calc(var(--about-band-height) * 0.95);
@@ -591,17 +593,16 @@ main {
 .lede {
   position: relative;
   z-index: 2;
-  width: 100%;
+  width: 500px;
   margin: 0;
   color: #f3eee6;
-  font-size: calc(var(--text-hero) * var(--lede-scale));
+  font-size: 20px;
   font-weight: 430;
   line-height: 1.5;
   text-align: justify;
   text-justify: inter-word;
   text-wrap: pretty;
 }
-
 /* Mobile-only hero image (below the intro text). Hidden on desktop/tablet by default. */
 .hero-mobile-image {
   display: none;
