@@ -384,10 +384,29 @@ if (headerSymbol) {
   setInterval(setNextSymbol, 820);
 }
 
-// Toggle d'idioma simple (només CA/EN visual del botó; el contingut d'aquesta pàgina és estàtic)
+// ============================================================
+// Toggle d'idioma — ara sí que tradueix el contingut de la pàgina
+// ============================================================
 let currentLanguage = "ca";
 const languageToggle = document.getElementById("languageToggle");
 const languageIndicators = document.querySelectorAll("[data-lang-indicator]");
+
+const translations = {
+  ca: {
+    heroText: "Revistes curtes de fotografies fetes a Barcelona. En privat, en públic, zones netes i noves, antigues i amb desperfectes... Línies rectes i fosques, corbes i lluminoses... Les contradiccions estétiques degut a l'ús formen part de qualsevol ciutat, donant-li un aspecte quasi orgànic i semble evolotiu. Fotografies datant 2024-2025. Revistes encara a la venda, contacteu per privat."
+  },
+  en: {
+    heroText: "Brief photographic series taken in Barcelona. In private and public spaces; areas that are clean and new, or old and weathered... Dark straight lines, luminous curves... The aesthetic contradictions arising from urban use are part of any city, lending it an almost organic, seemingly evolutionary quality. Photographs dating from 2024–2025.Some units still up for sale, contact privately."
+  }
+};
+
+const heroTextEl = document.querySelector(".zine-hero__text");
+
+function applyLanguage(lang) {
+  if (heroTextEl && translations[lang]) {
+    heroTextEl.textContent = translations[lang].heroText;
+  }
+}
 
 if (languageToggle) {
   languageToggle.addEventListener("click", () => {
@@ -397,6 +416,7 @@ if (languageToggle) {
     });
     const nextLang = currentLanguage === "ca" ? "English" : "català";
     languageToggle.setAttribute("aria-label", `Canviar idioma a ${nextLang}`);
+    applyLanguage(currentLanguage);
   });
 }
 
