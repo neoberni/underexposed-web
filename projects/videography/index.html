@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Videography — underexposed</title>
+
+  <!-- ▼▼ COPIA AQUÍ els <link rel="stylesheet"> i <script> del <head> de projects/nightgoer/index.html ▼▼ -->
+
+  <!-- ▲▲ -->
+
+  <style>
+    /* Només per al bloc de vídeos; adapta colors/tipografia al teu CSS */
+    .videography { max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+    .videography h1 { text-transform: uppercase; letter-spacing: .08em; margin: 2rem 0 3rem; }
+    .video-item { margin-bottom: clamp(48px, 8vw, 120px); }
+    .video-wrap { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
+    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-caption { display: flex; justify-content: space-between; gap: 1rem;
+                     margin-top: .75rem; font-size: .85rem; letter-spacing: .05em; opacity: .8; }
+  </style>
+</head>
+<body>
+
+  <!-- ▼▼ COPIA AQUÍ el <header> (logo "underexposed" + CA / EN) de projects/nightgoer/index.html ▼▼ -->
+  <header>
+    <a href="../../index.html">underexposed</a>
+    <div>CA / EN</div>
+  </header>
+  <!-- ▲▲ -->
+
+  <main class="videography">
+    <h1>Videography</h1>
+
+    <!-- VÍDEO 1 · substitueix ID_VIDEO_1 per l'ID de YouTube i descomenta l'iframe -->
+    <section class="video-item">
+      <div class="video-wrap">
+        
+        <iframe src="https://youtu.be/WyDbmdAYqR8"
+                title="Aldehydes and Ketones 2026 Visuals"
+                allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen loading="lazy"></iframe>
+        -->
+      </div>
+      <div class="video-caption"><span>Títol del vídeo 1</span><span>2026</span></div>
+    </section>
+
+    <!-- VÍDEO 2 -->
+    <section class="video-item">
+      <div class="video-wrap">
+        
+        <iframe src="https://youtu.be/IXRDuTJW_O4"
+                title="Halomalo - Relationships"
+                allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen loading="lazy"></iframe>
+        -->
+      </div>
+      <div class="video-caption"><span>Títol del vídeo 2</span><span>2026</span></div>
+    </section>
+
+    <!-- VÍDEO 3 -->
+    <section class="video-item">
+      <div class="video-wrap">
+        
+        <iframe src="https://youtu.be/64jLVw9wJ74"
+                title="Siempresolo - Unreleased MV"
+                allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen loading="lazy"></iframe>
+        -->
+      </div>
+      <div class="video-caption"><span>Títol del vídeo 3</span><span>2026</span></div>
+    </section>
+  </main>
+
+</body>
+</html>
