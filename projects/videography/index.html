@@ -1,76 +1,264 @@
 <!DOCTYPE html>
-<html lang="ca">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Videography — underexposed</title>
+<html lang="en">
 
-  <!-- ▼▼ COPIA AQUÍ els <link rel="stylesheet"> i <script> del <head> de projects/nightgoer/index.html ▼▼ -->
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Videography — underexposed</title>
+    <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+    <link rel="stylesheet" href="/assets/css/style.css">
 
-  <!-- ▲▲ -->
+    <style>
+      /* ===== VIDEOGRAPHY — només aquesta pàgina; usa les variables i classes de style.css ===== */
 
-  <style>
-    /* Només per al bloc de vídeos; adapta colors/tipografia al teu CSS */
-    .videography { max-width: 1400px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
-    .videography h1 { text-transform: uppercase; letter-spacing: .08em; margin: 2rem 0 3rem; }
-    .video-item { margin-bottom: clamp(48px, 8vw, 120px); }
-    .video-wrap { position: relative; aspect-ratio: 16 / 9; width: 100%; background: #000; }
-    .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .video-caption { display: flex; justify-content: space-between; gap: 1rem;
-                     margin-top: .75rem; font-size: .85rem; letter-spacing: .05em; opacity: .8; }
-  </style>
-</head>
-<body>
+      .vg-main {
+        padding: calc(var(--header-height) + clamp(2rem, 6vw, 5rem)) 0 clamp(3rem, 8vw, 6rem);
+      }
 
-  <!-- ▼▼ COPIA AQUÍ el <header> (logo "underexposed" + CA / EN) de projects/nightgoer/index.html ▼▼ -->
-  <header>
-    <a href="../../index.html">underexposed</a>
-    <div>CA / EN</div>
-  </header>
-  <!-- ▲▲ -->
+      .vg-shell {
+        width: min(100% - 2rem, 1680px);
+        margin-inline: auto;
+        display: grid;
+        grid-template-columns: minmax(15rem, 17rem) minmax(0, 1fr);
+        gap: clamp(1.15rem, 2.7vw, 3.25rem);
+        align-items: start;
+      }
 
-  <main class="videography">
-    <h1>Videography</h1>
+      /* Panell lateral (com el "Selected work") */
+      .vg-intro {
+        position: sticky;
+        top: calc(var(--header-height) + 1.5rem);
+        min-height: 18.8rem;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 1rem 1rem 0.9rem;
+      }
 
-    <!-- VÍDEO 1 · substitueix ID_VIDEO_1 per l'ID de YouTube i descomenta l'iframe -->
-    <section class="video-item">
-      <div class="video-wrap">
-        
-        <iframe src="https://www.youtube.com/embed/WyDbmdAYqR8?rel=0"
-                title="Aldehydes and Ketones 2026 Visuals"
-                allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen loading="lazy"></iframe>
-        -->
+      .vg-intro__title {
+        margin: 0;
+        font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.5rem);
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+        color: rgba(255, 255, 255, 0.99);
+      }
+
+      .vg-intro__text {
+        align-self: center;
+        margin: 0;
+        font-size: clamp(1rem, 0.92rem + 0.6vw, 1.2rem);
+        line-height: 1.14;
+        letter-spacing: -0.028em;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .vg-intro__meta {
+        margin: 0;
+        font-size: 0.72rem;
+        line-height: 1;
+        color: var(--text-soft);
+      }
+
+      /* Llista de vídeos */
+      .vg-list {
+        display: grid;
+        gap: clamp(1.5rem, 3vw, 2.5rem);
+        min-width: 0;
+      }
+
+      .vg-card {
+        display: grid;
+        grid-template-rows: auto auto auto;
+        overflow: hidden;
+        transition: background-color 180ms ease, border-color 180ms ease;
+      }
+
+      .vg-card:hover {
+        background: linear-gradient(to bottom, rgba(8, 8, 8, 0.15), rgba(8, 8, 8, 0.06));
+        border-color: rgba(255, 255, 255, 0.07);
+      }
+
+      .vg-card__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.95rem 1rem 0.75rem;
+      }
+
+      .vg-card__title {
+        margin: 0;
+        font-size: clamp(1.4rem, 1.05rem + 0.9vw, 2rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        color: rgba(255, 255, 255, 0.99);
+      }
+
+      .vg-card__num {
+        flex-shrink: 0;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(243, 238, 230, 0.58);
+      }
+
+      .vg-card__media {
+        width: calc(100% - 1.35rem);
+        margin: 0 auto;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: #000;
+        aspect-ratio: 16 / 9;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .vg-card__media iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .vg-card__foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.8rem 1rem 0.9rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(243, 238, 230, 0.58);
+      }
+
+      .vg-back { margin-top: 0.5rem; }
+
+      @media (max-width: 1080px) {
+        .vg-shell { grid-template-columns: 1fr; }
+        .vg-intro { position: static; min-height: auto; gap: 1rem; }
+      }
+
+      @media (max-width: 640px) {
+        .vg-shell { width: min(100% - 1rem, 1680px); }
+        .vg-card__media { width: calc(100% - 1rem); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bg-base" aria-hidden="true"></div>
+    <canvas id="asciiField" class="ascii-field" aria-hidden="true"></canvas>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="crosshair" aria-hidden="true">
+      <span class="crosshair__line crosshair__line--x"></span>
+      <span class="crosshair__line crosshair__line--y"></span>
+    </div>
+
+    <header class="site-header">
+      <div class="header-strip">
+        <div class="symbol-box" aria-hidden="true">
+          <span id="headerSymbol" class="symbol-box__char">#</span>
+        </div>
+
+        <div class="container header-inner">
+          <div class="header-left">
+            <a href="/index.html" class="brand">
+              <span>underexposed</span>
+            </a>
+          </div>
+
+          <div class="header-right">
+            <div class="lang-toggle">
+              <button
+                id="languageToggle"
+                class="lang-toggle__button"
+                type="button"
+                aria-label="Canviar idioma a English"
+              >
+                <span class="lang-toggle__code is-active" data-lang-indicator="ca">CA</span>
+                <span class="lang-toggle__divider">/</span>
+                <span class="lang-toggle__code" data-lang-indicator="en">EN</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="video-caption"><span>Títol del vídeo 1</span><span>2026</span></div>
-    </section>
+    </header>
 
-    <!-- VÍDEO 2 -->
-    <section class="video-item">
-      <div class="video-wrap">
-        
-        <iframe src="https://www.youtube.com/embed/IXRDuTJW_O4?rel=0" 
-                title="Halomalo - Relationships"
+    <main class="vg-main">
+      <div class="vg-shell">
+
+        <aside class="vg-intro work-panel">
+          <h1 class="vg-intro__title">Videography</h1>
+          <p class="vg-intro__text">Peces audiovisuals gravades i editades per mi.</p>
+          <p class="vg-intro__meta">(3 vídeos)</p>
+        </aside>
+
+        <div class="vg-list">
+
+          <!-- VÍDEO 1 -->
+          <article class="vg-card work-panel">
+            <header class="vg-card__head">
+              <h2 class="vg-card__title">Títol del vídeo 1</h2>
+              <span class="vg-card__num">01</span>
+            </header>
+            <div class="vg-card__media">
+              <iframe
+                src="https://www.youtube.com/embed/IXRDuTJW_O4?rel=0"
+                title="Títol del vídeo 1"
                 allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen loading="lazy"></iframe>
-        -->
-      </div>
-      <div class="video-caption"><span>Títol del vídeo 2</span><span>2026</span></div>
-    </section>
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <footer class="vg-card__foot"><span>Videografia</span><span>2026</span></footer>
+          </article>
 
-    <!-- VÍDEO 3 -->
-    <section class="video-item">
-      <div class="video-wrap">
-        
-        <iframe src="https://www.youtube.com/embed/64jLVw9wJ74?rel=0"
-                title="Siempresolo - Unreleased MV"
+          <!-- VÍDEO 2 -->
+          <article class="vg-card work-panel">
+            <header class="vg-card__head">
+              <h2 class="vg-card__title">Títol del vídeo 2</h2>
+              <span class="vg-card__num">02</span>
+            </header>
+            <div class="vg-card__media">
+              <iframe
+                src="https://www.youtube.com/embed/IXRDuTJW_O4?rel=0"
+                title="Títol del vídeo 2"
                 allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
-                allowfullscreen loading="lazy"></iframe>
-        -->
-      </div>
-      <div class="video-caption"><span>Títol del vídeo 3</span><span>2026</span></div>
-    </section>
-  </main>
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <footer class="vg-card__foot"><span>Videografia</span><span>2026</span></footer>
+          </article>
 
-</body>
+          <!-- VÍDEO 3 -->
+          <article class="vg-card work-panel">
+            <header class="vg-card__head">
+              <h2 class="vg-card__title">Títol del vídeo 3</h2>
+              <span class="vg-card__num">03</span>
+            </header>
+            <div class="vg-card__media">
+              <iframe
+                src="https://www.youtube.com/embed/64jLVw9wJ74?rel=0"
+                title="Títol del vídeo 3"
+                allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+                loading="lazy"></iframe>
+            </div>
+            <footer class="vg-card__foot"><span>Videografia</span><span>2026</span></footer>
+          </article>
+
+          <a href="/index.html#work" class="work-card__link vg-back">Tornar</a>
+        </div>
+
+      </div>
+    </main>
+
+    <script src="/assets/js/script.js"></script>
+  </body>
+
 </html>
